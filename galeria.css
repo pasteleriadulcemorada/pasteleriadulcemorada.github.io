@@ -1,0 +1,29 @@
+/* ================================================================
+GALERÍA QUE SE MUEVE + "QUIÉNES SOMOS" RESUMIDO
+- Velocidad: cambia los "42s" (más segundos = más lento).
+- Alto de las fotos: cambia el valor de "height" en .foto.
+- Tamaño de la sección: min-height en .galeria (50vh = mitad de la pantalla).
+================================================================ */
+
+/* Quiénes somos, en versión corta */
+.familia{max-width:560px;padding:22px 24px 26px}
+.familia .resumen{color:var(--suave);font-size:.95rem;margin-top:6px}
+
+/* Galería */
+.galeria{background:var(--crema);min-height:50vh;padding:40px 0 44px;display:flex;flex-direction:column;justify-content:center;gap:16px;overflow:hidden}
+.galeria-head{text-align:center;padding:0 20px;margin-bottom:8px}
+.galeria-head h2{margin-top:4px}
+
+.marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.track{display:flex;width:max-content;animation:desfile 42s linear infinite}
+.marquee.inv .track{animation-direction:reverse;animation-duration:50s}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes desfile{to{transform:translateX(-50%)}}
+
+.foto{flex:none;position:relative;display:grid;place-items:center;height:clamp(210px,34vh,360px);aspect-ratio:4/5;margin:0 16px 0 0;border-radius:18px;overflow:hidden;
+  background:linear-gradient(135deg,#E9D3DC,#F3E3C9);border:4px solid #fff;box-shadow:0 6px 16px rgba(92,34,50,.12)}
+.foto::before{content:"Foto próximamente";position:absolute;font-size:.75rem;color:#9a7f78;text-align:center;padding:0 8px}
+.foto img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;display:block}
+
+@media(max-width:560px){.foto{height:210px;margin-right:12px}}
+@media(prefers-reduced-motion:reduce){.marquee{overflow-x:auto}.track{animation:none!important}}
